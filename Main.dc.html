@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brewly coffee ordering</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#8a5526}a:hover{color:#2e1a10}
+button{font-family:inherit;cursor:pointer;transition:transform .15s ease,background-color .2s ease}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #c08a52;outline-offset:2px}
+.screen{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.screen{animation:none}button{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #f7f0e4; color: #2e1a10; font-family: 'DM Sans', system-ui, sans-serif">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="screen" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 24px 20px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2e1a10"></circle><ellipse cx="20" cy="20" rx="9" ry="13" fill="#d9a66c" transform="rotate(32 20 20)"></ellipse><path d="M26 10C16 16 26 24 14 30" stroke="#2e1a10" stroke-width="2.5" fill="none"></path></svg>
+      <div style="display: flex; flex-direction: column">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1">Brewly</span>
+        <span style="font-size: 12px; color: #6f5a4b">Kampala</span>
+      </div>
+    </div>
+    <button onClick="{{ goCart }}" style="min-width: 76px; height: 44px; border: 0; border-radius: 22px; background: #fffaf2; color: #2e1a10; font-size: 14px; font-weight: 700; box-shadow: 0 4px 14px rgba(70,40,20,.12)">Cart {{ count }}</button>
+  </div>
+  <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 36px; line-height: 1.1">Slow down.<br>Your cup is waiting.</h1>
+  <img src="./assets/6d5deffdc317a9a68a5cf6a29d6f8538.jpg" alt="Fresh espresso in a red cup on a wooden table" style="width: 100%; height: 240px; flex: none; object-fit: cover; object-position: 70% 40%; border-radius: 28px; box-shadow: 0 16px 30px rgba(70,40,20,.22)">
+  <button onClick="{{ goMenu }}" style="height: 54px; flex: none; border: 0; border-radius: 27px; background: #2e1a10; color: #fff6ea; font-size: 16px; font-weight: 700">Browse Menu</button>
+  <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 22px">Popular today</h2>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{ popular }}" as="d" hint-placeholder-count="3">
+      <button onClick="{{ d.open }}" style="border: 0; padding: 8px 8px 12px; border-radius: 20px; background: #fffaf2; color: #2e1a10; display: flex; flex-direction: column; gap: 6px; text-align: left; box-shadow: 0 6px 16px rgba(70,40,20,.10)">
+        <img src="{{ d.img }}" alt="" style="width: 100%; aspect-ratio: 1; border-radius: 14px">
+        <span style="font-size: 13px; font-weight: 700">{{ d.name }}</span>
+        <span style="font-size: 12px; color: #8a5526">{{ d.priceText }}</span>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMenu }}" hint-placeholder-val="{{ false }}">
+<div class="screen" style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 20px 8px">
+    <button onClick="{{ goHome }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #fffaf2; color: #2e1a10; font-weight: 700">Home</button>
+    <button onClick="{{ goCart }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #2e1a10; color: #fff6ea; font-weight: 700">Cart {{ count }}</button>
+  </div>
+  <h1 style="margin: 0; padding: 8px 20px 12px; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 32px">Our menu</h1>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 20px 24px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+      <sc-for list="{{ drinks }}" as="d" hint-placeholder-count="6">
+        <button onClick="{{ d.open }}" style="border: 0; padding: 10px 10px 14px; border-radius: 24px; background: #fffaf2; color: #2e1a10; display: flex; flex-direction: column; gap: 6px; text-align: left; box-shadow: 0 8px 20px rgba(70,40,20,.10)">
+          <img src="{{ d.img }}" alt="" style="width: 100%; aspect-ratio: 1; border-radius: 18px">
+          <span style="font-family: 'Fraunces', Georgia, serif; font-size: 17px; font-weight: 600">{{ d.name }}</span>
+          <span style="font-size: 13px; font-weight: 700; color: #8a5526">{{ d.priceText }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<div class="screen" style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+  <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 20px">
+    <div style="display: flex; justify-content: space-between">
+      <button onClick="{{ goMenu }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #fffaf2; color: #2e1a10; font-weight: 700">Back</button>
+      <button onClick="{{ goCart }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #fffaf2; color: #2e1a10; font-weight: 700">Cart {{ count }}</button>
+    </div>
+    <img src="{{ cur.img }}" alt="{{ cur.name }}" style="width: 100%; height: 270px; flex: none; object-fit: cover; border-radius: 28px; box-shadow: 0 16px 30px rgba(70,40,20,.2)">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 30px">{{ cur.name }}</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #6f5a4b">{{ cur.desc }}</p>
+    </div>
+    <span style="font-weight: 700">Size</span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="3">
+        <button onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="height: 54px; border: 2px solid {{ s.line }}; border-radius: 18px; background: {{ s.bg }}; color: {{ s.fg }}; display: flex; flex-direction: column; justify-content: center; align-items: center">
+          <span style="font-size: 14px; font-weight: 700">{{ s.name }}</span>
+          <span style="font-size: 12px">{{ s.extra }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ hasMilk }}" hint-placeholder-val="{{ true }}">
+      <span style="font-weight: 700">Milk</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{ milks }}" as="m" hint-placeholder-count="4">
+          <button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="height: 48px; border: 2px solid {{ m.line }}; border-radius: 16px; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 13px; font-weight: 500">{{ m.label }}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-weight: 700">Quantity</span>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <button onClick="{{ less }}" aria-label="Decrease quantity" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #eadcc6; color: #2e1a10; font-size: 20px">−</button>
+        <span style="min-width: 24px; text-align: center; font-size: 18px; font-weight: 700">{{ qty }}</span>
+        <button onClick="{{ more }}" aria-label="Increase quantity" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #eadcc6; color: #2e1a10; font-size: 20px">+</button>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 12px 20px 20px; background: #fffaf2; border-radius: 28px 28px 0 0; box-shadow: 0 -8px 24px rgba(70,40,20,.10)">
+    <button onClick="{{ add }}" style="width: 100%; height: 56px; border: 0; border-radius: 28px; background: #2e1a10; color: #fff6ea; font-size: 16px; font-weight: 700">Add to Cart · {{ lineTotal }}</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+<div class="screen" style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; gap: 14px; padding: 20px">
+    <button onClick="{{ goMenu }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #fffaf2; color: #2e1a10; font-weight: 700">Menu</button>
+    <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 30px">Your cart</h1>
+  </div>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 0 20px 20px">
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 48px 12px; text-align: center">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-size: 22px">Your cart is empty</span>
+        <span style="color: #6f5a4b">Pick a drink from the menu to start your order.</span>
+        <button onClick="{{ goMenu }}" style="height: 52px; border: 0; border-radius: 26px; background: #2e1a10; color: #fff6ea; font-weight: 700">Browse Menu</button>
+      </div>
+    </sc-if>
+    <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+      <div style="display: flex; gap: 12px; padding: 12px; border-radius: 22px; background: #fffaf2; box-shadow: 0 6px 16px rgba(70,40,20,.10)">
+        <img src="{{ l.img }}" alt="" style="width: 78px; height: 78px; flex: none; border-radius: 16px">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-weight: 700">{{ l.name }}</span>
+          <span style="font-size: 13px; color: #6f5a4b">{{ l.options }}</span>
+          <span style="font-size: 14px; font-weight: 700; color: #8a5526">{{ l.totalText }}</span>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <button onClick="{{ l.dec }}" aria-label="Decrease {{ l.name }}" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #eadcc6; color: #2e1a10; font-size: 18px">−</button>
+            <span style="min-width: 22px; text-align: center; font-weight: 700">{{ l.qty }}</span>
+            <button onClick="{{ l.inc }}" aria-label="Increase {{ l.name }}" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #eadcc6; color: #2e1a10; font-size: 18px">+</button>
+            <button onClick="{{ l.remove }}" style="margin-left: auto; height: 44px; padding: 0 8px; border: 0; background: transparent; color: #9a3b22; font-weight: 700">Remove</button>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #fffaf2; border-radius: 28px 28px 0 0; box-shadow: 0 -8px 24px rgba(70,40,20,.10)">
+      <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 700"><span>Total</span><span>{{ totalText }}</span></div>
+      <button onClick="{{ checkout }}" style="height: 56px; border: 0; border-radius: 28px; background: #2e1a10; color: #fff6ea; font-size: 16px; font-weight: 700">Checkout (simulated)</button>
+      <span style="text-align: center; font-size: 12px; color: #6f5a4b">Demo only. No money is taken.</span>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div class="screen" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 28px; text-align: center">
+  <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#c08a52"></circle><path d="M27 50L42 64L70 34" stroke="#2e1a10" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 32px">Order confirmed</h1>
+  <p style="margin: 0; color: #6f5a4b; line-height: 1.5">Our baristas are on it. Collect at the counter in about 10 minutes.</p>
+  <div style="align-self: stretch; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 26px; background: #fffaf2; box-shadow: 0 10px 26px rgba(70,40,20,.12)">
+    <span style="font-size: 13px; color: #6f5a4b">Order number</span>
+    <span style="font-family: 'Fraunces', Georgia, serif; font-size: 34px; font-weight: 600">{{ orderNo }}</span>
+    <span style="font-weight: 700; color: #8a5526">{{ paidText }}</span>
+  </div>
+  <button onClick="{{ goHome }}" style="align-self: stretch; height: 56px; flex: none; border: 0; border-radius: 28px; background: #2e1a10; color: #fff6ea; font-size: 16px; font-weight: 700">Back to Home</button>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const DRINKS = [
+  { id: 'cap', name: 'Cappuccino', price: 11000, milk: true, img: './assets/0b562214cfbb6f9fdb54647e1b38b4b1.svg', desc: 'Rich espresso under a deep cap of velvety foam, dusted with cocoa.' },
+  { id: 'lat', name: 'Latte', price: 12000, milk: true, img: './assets/bd58a72372b3cd5caa86427d0789a9d7.svg', desc: 'Smooth espresso with plenty of steamed milk and hand-poured latte art.' },
+  { id: 'esp', name: 'Espresso', price: 7000, milk: false, img: './assets/af80f2f7fd34731904fa95657b19148e.svg', desc: 'A short, bold shot with a golden crema and a long chocolate finish.' },
+  { id: 'moc', name: 'Mocha', price: 13000, milk: true, img: './assets/125a51fb60021a80c2a62aad8b809b6c.svg', desc: 'Espresso, dark chocolate and steamed milk with a chocolate drizzle.' },
+  { id: 'ice', name: 'Iced Coffee', price: 12000, milk: true, img: './assets/e239d388ce7cd7fbba8baf4f1b3f7e99.svg', desc: 'Chilled coffee poured over ice. Bright and refreshing on a warm afternoon.' },
+  { id: 'ame', name: 'Americano', price: 8000, milk: false, img: './assets/95fc295081a98315fb1e0ac62f60a656.svg', desc: 'Espresso lengthened with hot water for a clean, full-bodied cup.' }
+];
+const SIZES = [{ name: 'Small', add: 0 }, { name: 'Medium', add: 2000 }, { name: 'Large', add: 4000 }];
+const MILKS = [{ name: 'Whole', add: 0 }, { name: 'Skimmed', add: 0 }, { name: 'Oat', add: 2000 }, { name: 'Almond', add: 2500 }];
+const ugx = (n) => 'UGX ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+class Component extends DCLogic {
+  state = { screen: 'home', id: 'cap', size: 1, milk: 0, qty: 1, cart: [], orderNo: '', paid: 0, orders: 0 };
+
+  go(screen) { this.setState({ screen }); }
+
+  unit(d, size, milk) { return d.price + SIZES[size].add + (d.milk ? MILKS[milk].add : 0); }
+
+  add() {
+    const { id, size, milk, qty, cart } = this.state;
+    const d = DRINKS.find((x) => x.id === id);
+    const key = [id, size, d.milk ? milk : '-'].join('|');
+    const found = cart.some((l) => l.key === key);
+    const next = found
+      ? cart.map((l) => (l.key === key ? { ...l, qty: l.qty + qty } : l))
+      : [...cart, { key, id, size, milk, qty }];
+    this.setState({ cart: next, screen: 'cart' });
+  }
+
+  change(key, by) {
+    this.setState({ cart: this.state.cart.map((l) => (l.key === key ? { ...l, qty: Math.max(1, l.qty + by) } : l)) });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const open = (id) => () => this.setState({ screen: 'detail', id, size: 1, milk: 0, qty: 1 });
+    const drinks = DRINKS.map((d) => ({ ...d, priceText: ugx(d.price), open: open(d.id) }));
+    const cur = drinks.find((d) => d.id === s.id);
+    const style = (on) => ({ on, bg: on ? '#2e1a10' : '#fffaf2', fg: on ? '#fff6ea' : '#2e1a10', line: on ? '#2e1a10' : '#e3d3bb' });
+    const lines = s.cart.map((l) => {
+      const d = DRINKS.find((x) => x.id === l.id);
+      const total = this.unit(d, l.size, l.milk) * l.qty;
+      return {
+        name: d.name, img: d.img, qty: l.qty, total, totalText: ugx(total),
+        options: SIZES[l.size].name + (d.milk ? ', ' + MILKS[l.milk].name + ' milk' : ''),
+        inc: () => this.change(l.key, 1),
+        dec: () => this.change(l.key, -1),
+        remove: () => this.setState({ cart: this.state.cart.filter((x) => x.key !== l.key) })
+      };
+    });
+    const total = lines.reduce((a, l) => a + l.total, 0);
+    return {
+      isHome: s.screen === 'home', isMenu: s.screen === 'menu', isDetail: s.screen === 'detail',
+      isCart: s.screen === 'cart', isDone: s.screen === 'done',
+      goHome: () => this.go('home'), goMenu: () => this.go('menu'), goCart: () => this.go('cart'),
+      drinks, popular: [drinks[0], drinks[1], drinks[3]], cur,
+      count: s.cart.reduce((a, l) => a + l.qty, 0),
+      sizes: SIZES.map((z, i) => ({ name: z.name, extra: z.add ? '+' + ugx(z.add) : 'Base price', ...style(s.size === i), pick: () => this.setState({ size: i }) })),
+      milks: MILKS.map((m, i) => ({ label: m.name + (m.add ? ' +' + ugx(m.add) : ''), ...style(s.milk === i), pick: () => this.setState({ milk: i }) })),
+      hasMilk: cur.milk,
+      qty: s.qty,
+      less: () => this.setState({ qty: Math.max(1, this.state.qty - 1) }),
+      more: () => this.setState({ qty: this.state.qty + 1 }),
+      lineTotal: ugx(this.unit(cur, s.size, s.milk) * s.qty),
+      add: () => this.add(),
+      lines, isEmpty: lines.length === 0, hasItems: lines.length > 0, totalText: ugx(total),
+      checkout: () => this.setState({ screen: 'done', orderNo: 'BRW-' + (2048 + this.state.orders), orders: this.state.orders + 1, paid: total, cart: [] }),
+      orderNo: s.orderNo, paidText: 'Total ' + ugx(s.paid)
+    };
+  }
+}
+</script>
+</body>
+</html>
